@@ -923,6 +923,37 @@ MIT license. Copyright (c) 2026 MooseWeb3.
 
 <a id="francais"></a>
 
+### Routing on the road network of the time
+
+`Moose_nearest_hospitals_history()` and `Moose_travel_history()` work like
+`Moose_nearest_hospitals()` (OSRM engine) and `Moose_travel()`, but route each
+row on the road network as it was in the week of the row's date. They need a
+MooseR historical routing server, which holds one OSRM road network per week
+built from OpenStreetMap as of that Monday. Put the server address and your
+login in a private `.Renviron` file:
+
+```
+MOOSER_HISTORY_SERVER=<address of the history server>
+MOOSER_ROUTING_USER=<username>
+MOOSER_ROUTING_PASSWORD='<password>'
+```
+
+```r
+hospitals <- Moose_nearest_hospitals_history(
+  events, date = "event_date", longitude = "lon", latitude = "lat"
+)
+trips <- Moose_travel_history(
+  events, date = "event_date",
+  start_latitude = "dispatch_lat", start_longitude = "dispatch_lon",
+  end_latitude = "lat", end_longitude = "lon"
+)
+```
+
+The added `road_network_date` column records the version used for each row.
+Rows dated outside the server's versions get `NA`. Travel times are OSRM
+estimates without traffic, and the candidate hospitals are today's list unless
+you supply `hospitals`.
+
 ## Français
 
 MooseR est un petit package utilitaire R destiné aux tâches courantes de
