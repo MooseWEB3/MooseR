@@ -23,7 +23,8 @@ stopifnot(inherits(try(parse_dates(20250615), silent = TRUE), "try-error"))
 seen <- new.env(parent = emptyenv())
 seen$urls <- character()
 seen$auth <- logical()
-fake_server <- function(request) {
+fake_server <- function(req) {
+  request <- req
   seen$urls <- c(seen$urls, request$url)
   seen$auth <- c(seen$auth, "Authorization" %in% names(request$headers))
   if (grepl("/history/versions$", request$url)) {
@@ -78,7 +79,7 @@ stopifnot(inherits(again$road_network_date, "Date"), ncol(again) == ncol(result)
 trips$road_network_date <- NULL
 
 # Rejected credentials always stop; so do missing settings.
-rejected <- function(request) httr2::response(status_code = 401L)
+rejected <- function(req) httr2::response(status_code = 401L)
 error <- try(httr2::with_mocked_responses(rejected, Moose_travel_history(
   trips, "when", "a_lat", "a_lon", "b_lat", "b_lon",
   server = "https://routing.example.org/history", username = "user", password = "bad",
