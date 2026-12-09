@@ -30,4 +30,4 @@ Suggests:
 Roxygen: list(markdown = TRUE)
 URL: https://github.com/MooseWEB3/MooseR
 BugReports: https://github.com/MooseWEB3/MooseR/issues
-Config/roxygen2/version: 8.1.1
+Config/roxygen2/version: 8.1.2
