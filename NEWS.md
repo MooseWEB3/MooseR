@@ -1,3 +1,12 @@
+# MooseR 0.0.0.9048
+
+* New `Moose_nearest_hospitals_history()` and `Moose_travel_history()` route
+  each row on the road network of its own date, using a password-protected
+  MooseR historical routing server that holds one OSRM road network per week
+  (OpenStreetMap as of each Monday). Set `MOOSER_HISTORY_SERVER`,
+  `MOOSER_ROUTING_USER` and `MOOSER_ROUTING_PASSWORD` in `.Renviron`. The
+  added `road_network_date` column records the version used for each row.
+
 # MooseR 0.0.0.9047
 
 ## R 4.6.1 upgrade
